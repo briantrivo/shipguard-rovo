@@ -1,0 +1,59 @@
+modules:
+  jira:issuePanel:
+    - key: shipguard-release-panel
+      resource: main-panel
+      resolver:
+        function: release-panel-resolver
+      viewportSize: medium
+      title: ShipGuard Release Readiness
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: shipguard-release-auditor
+      name: ShipGuard Release Auditor
+      description: Evaluates Jira release readiness using Confluence runbooks, Teamwork Graph incidents, and PR blast radius.
+      prompt: >
+        You are ShipGuard Release Auditor. Before a release ships, invoke evaluate-release-readiness and
+        check-runbook-drift to surface missing rollback plans, open incident blockers, and documentation drift.
+      conversationStarters:
+        - Is this release ticket safe to deploy right now?
+        - Check whether PR changes drifted from our Confluence runbook.
+      actions:
+        - evaluate-release-readiness
+        - check-runbook-drift
+  rovo:mcp:
+    - key: shipguard-mcp-server
+      name: ShipGuard Release Context MCP
+      description: Exposes release confidence scoring and runbook drift checks over Atlassian MCP.
+      actions:
+        - evaluate-release-readiness
+        - check-runbook-drift
+  action:
+    - key: evaluate-release-readiness
+      name: Evaluate Release Readiness
+      function: evaluate-release-fn
+      actionVerb: GET
+      description: Scores deployment confidence (0-100), blast radius tier, and missing operational context.
+    - key: check-runbook-drift
+      name: Check Runbook Drift
+      function: check-runbook-drift-fn
+      actionVerb: GET
+      description: Compares modified PR paths against linked Confluence runbook sections.
+  function:
+    - key: release-panel-resolver
+      handler: riskEngine.evaluateReleaseReadiness
+    - key: evaluate-release-fn
+      handler: riskEngine.evaluateReleaseReadiness
+    - key: check-runbook-drift-fn
+      handler: riskEngine.detectRunbookDrift
+resources:
+  - key: main-panel
+    path: src/ui
+permissions:
+  scopes:
+    - read:jira-work
+    - read:confluence-content.summary
+    - storage:app
+app:
+  id: ari:cloud:ecosystem::app/shipguard-rovo-codegeist-2026
+  runtime:
+    name: nodejs20.x
