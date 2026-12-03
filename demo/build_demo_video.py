@@ -28,7 +28,7 @@ SCENES = [
         "id": "01_clean",
         "tag": "01 / 04  •  ATLASSIAN CODEGEIST 2026 · SHIPGUARD ROVO",
         "title": "ShipGuard Rovo: Context-Aware Release Readiness Gate for Jira, Confluence & MCP",
-        "subtitle": "Clean Release (ENG-402): Verified runbook & rollback steps -> 92/100 READY_TO_SHIP.",
+        "subtitle": "Clean Release (ENG-402): Verified runbook & rollback steps -> 100/100 READY_TO_SHIP.",
         "narration": (
             "Engineers ship blind when release risk signals live across Jira tickets, Confluence "
             "runbooks, and incident graphs. ShipGuard Rovo unifies Atlassian Teamwork Graph, "
