@@ -1,0 +1,17 @@
+# ShipGuard Rovo — Atlassian Codegeist 2026 ($120,000+) Devpost Submission Kit
+
+- **Project Name:** ShipGuard Rovo
+- **Tagline:** Context-aware Forge release gate combining Jira tickets, Confluence runbook drift, Teamwork Graph incidents, and Rovo/MCP tools.
+- **Hackathon:** Codegeist 2026 (`https://codegeist2026.devpost.com/`, **$120,000+ USD**, Deadline: `2026-12-22 12:00 PM PT`)
+- **Target Tracks:** `Apps for Software Teams` + `Best Agents (rovo:agent)` + `Best Atlassian MCP App (rovo:mcp)` + `Best Teamwork Graph Integration`
+- **GitHub Repository:** `https://github.com/briantrivo/shipguard-rovo`
+- **Live Custom UI Preview (GitHub Pages):** `https://briantrivo.github.io/shipguard-rovo/`
+- **Local 1080p Demo Video:** `d:\AGENT OHANA\solana-bounty-team\hackathon-codegeist-2026\demo\shipguard_demo_1080p.mp4` (`52.80s`, `1.42 MB`)
+
+## Built With
+`atlassian-forge`, `rovo-agent`, `rovo-mcp`, `teamwork-graph`, `jira`, `confluence`, `nodejs20`
+
+## How to Verify
+```bash
+npm test   # 8/8 unit tests PASS (node --test tests/riskEngine.test.mjs)
+```
