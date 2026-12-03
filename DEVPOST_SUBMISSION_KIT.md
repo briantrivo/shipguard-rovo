@@ -6,6 +6,7 @@
 - **Target Tracks:** `Apps for Software Teams` + `Best Agents (rovo:agent)` + `Best Atlassian MCP App (rovo:mcp)` + `Best Teamwork Graph Integration`
 - **GitHub Repository:** `https://github.com/briantrivo/shipguard-rovo`
 - **Live Custom UI Preview (GitHub Pages):** `https://briantrivo.github.io/shipguard-rovo/`
+- **YouTube Demo Video (1080p Public):** `https://youtu.be/e4ditLWGnjY`
 - **Local 1080p Demo Video:** `d:\AGENT OHANA\solana-bounty-team\hackathon-codegeist-2026\demo\shipguard_demo_1080p.mp4` (`52.80s`, `1.42 MB`)
 
 ## Built With

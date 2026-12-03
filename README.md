@@ -4,6 +4,11 @@
 
 **ShipGuard Rovo** prevents risky production deployments before they happen by fusing **Jira release metadata**, **Confluence operational runbooks**, **Teamwork Graph incidents & service fan-out**, and **PR change blast radius** into one deterministic confidence gate.
 
+## Live Demo & Media
+- **Live Custom UI Preview (GitHub Pages):** `https://briantrivo.github.io/shipguard-rovo/`
+- **YouTube 1080p Demo (Public):** `https://youtu.be/e4ditLWGnjY`
+- **GitHub Repository:** `https://github.com/briantrivo/shipguard-rovo`
+
 ## Modules (`manifest.yml`)
 - `jira:issuePanel` (`shipguard-release-panel` + `src/ui/index.html`): Visual release confidence gauge (`0–100`), blocker list, and runbook drift diff directly inside Jira tickets.
 - `rovo:agent` (`shipguard-release-auditor`): Rovo AI agent that autonomously runs `evaluate-release-readiness` and `check-runbook-drift` when engineers ask *"Is this release ticket safe to deploy?"*.
