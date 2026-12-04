@@ -16,6 +16,7 @@
 
 ## Run Locally & Test
 ```bash
-npm test
+npm test       # 10/10 deterministic Forge / Rovo / MCP contract tests PASS
+npm run demo   # Run CLI audit across clean, P1-blocked, and runbook-drift scenarios
 ```
 All deterministic scoring, Confluence runbook drift normalization, Teamwork Graph fan-out penalties, and MCP formatter contracts are covered by Node built-in unit tests (`node --test tests/riskEngine.test.mjs`).

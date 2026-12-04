@@ -14,5 +14,11 @@
 
 ## How to Verify
 ```bash
-npm test   # 8/8 unit tests PASS (node --test tests/riskEngine.test.mjs)
+npm test       # 10/10 unit tests PASS (node --test tests/riskEngine.test.mjs)
+npm run demo   # Prints ENG-402, ENG-409, and DATA-18 Rovo + MCP audit JSON payloads
 ```
+
+## Codegeist 2026 Rubric Alignment
+- **Tracks:** `Apps for Software Teams` + `Best Agents (rovo:agent)` + `Best Atlassian MCP App (rovo:mcp)` + `Best Teamwork Graph Integration`
+- **Forge Manifest:** Declares `jira:issuePanel`, `rovo:agent` (`shipguard-release-auditor`), `rovo:mcp` (`shipguard-mcp-server`), and typed `action`/`function` resolvers on `nodejs20.x`.
+- **Under-5m YouTube Demo:** `https://youtu.be/e4ditLWGnjY` (showcasing UI panel + blocker diagnostics across all 3 release presets).

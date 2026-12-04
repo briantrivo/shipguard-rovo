@@ -4,7 +4,8 @@
   "description": "ShipGuard Rovo — Context-Aware Release Readiness, Runbook Drift & Teamwork Graph Blast-Radius Gate for Atlassian Forge & Rovo",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/riskEngine.test.mjs"
+    "test": "node --test tests/riskEngine.test.mjs",
+    "demo": "node src/mcpCliDemo.mjs"
   },
   "keywords": [
     "atlassian-forge",

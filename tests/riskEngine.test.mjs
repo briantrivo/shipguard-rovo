@@ -5,6 +5,7 @@ import {
   detectRunbookDrift,
   buildMcpToolResponse,
 } from "../src/riskEngine.mjs";
+import { runMcpAuditDemo } from "../src/mcpCliDemo.mjs";
 
 test("approves a clean low-risk release with full runbook and tests", () => {
   const res = evaluateReleaseReadiness({
@@ -128,4 +129,38 @@ test("detectRunbookDrift normalizes Windows backslashes and nested service roots
   assert.equal(drift.hasDrift, true);
   assert.deepEqual(drift.coveredComponents, ["billing"]);
   assert.deepEqual(drift.uncoveredComponents, ["checkout"]);
+});
+
+test("runMcpAuditDemo produces READY_TO_SHIP and HOLD_FOR_REVIEW Rovo payloads", () => {
+  const results = runMcpAuditDemo();
+  assert.equal(results.length, 3);
+  assert.equal(results[0].issueKey, "ENG-402");
+  assert.equal(results[0].decision, "READY_TO_SHIP");
+  assert.equal(results[1].issueKey, "ENG-409");
+  assert.equal(results[1].decision, "HOLD_FOR_REVIEW");
+  assert.equal(results[1].blastRadius, "CRITICAL");
+  assert.equal(results[2].mcpPayload.contentType, "application/json");
+});
+
+test("escalates payment plus auth PR changes touching missing runbook coverage", () => {
+  const res = evaluateReleaseReadiness({
+    issue: { key: "PAY-305" },
+    linkedIncidents: [],
+    downstreamDeps: 3,
+    prStats: {
+      linesChanged: 240,
+      testsAdded: 1,
+      changedPaths: ["services/auth/oauth.ts", "services/payments/settlement.ts"],
+    },
+    runbook: {
+      url: "https://example.atlassian.net/wiki/spaces/OPS/pages/900",
+      hasRollbackPlan: true,
+      sections: ["General SRE Guidelines"],
+    },
+  });
+
+  assert.equal(res.decision, "HOLD_FOR_REVIEW");
+  assert.equal(res.drift.hasDrift, true);
+  assert.ok(res.contextSignals.some((s) => s.includes("Payment/settlement path")));
+  assert.ok(res.contextSignals.some((s) => s.includes("Auth/access control")));
 });
