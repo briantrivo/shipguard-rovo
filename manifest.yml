@@ -10,10 +10,12 @@ modules:
   rovo:agent:
     - key: shipguard-release-auditor
       name: ShipGuard Release Auditor
-      description: Evaluates Jira release readiness using Confluence runbooks, Teamwork Graph incidents, and PR blast radius.
+      description: Evaluates Jira release readiness using Confluence runbooks,
+        Teamwork Graph incidents, and PR blast radius.
       prompt: >
-        You are ShipGuard Release Auditor. Before a release ships, invoke evaluate-release-readiness and
-        check-runbook-drift to surface missing rollback plans, open incident blockers, and documentation drift.
+        You are ShipGuard Release Auditor. Before a release ships, invoke
+        evaluate-release-readiness and check-runbook-drift to surface missing
+        rollback plans, open incident blockers, and documentation drift.
       conversationStarters:
         - Is this release ticket safe to deploy right now?
         - Check whether PR changes drifted from our Confluence runbook.
@@ -23,8 +25,7 @@ modules:
   rovo:mcp:
     - key: shipguard-mcp-server
       name: ShipGuard Release Context MCP
-      description: Exposes release confidence scoring and runbook drift checks over Atlassian MCP.
-      actions:
+      tools:
         - evaluate-release-readiness
         - check-runbook-drift
   action:
@@ -32,7 +33,8 @@ modules:
       name: Evaluate Release Readiness
       function: evaluate-release-fn
       actionVerb: GET
-      description: Scores deployment confidence (0-100), blast radius tier, and missing operational context.
+      description: Scores deployment confidence (0-100), blast radius tier, and
+        missing operational context.
     - key: check-runbook-drift
       name: Check Runbook Drift
       function: check-runbook-drift-fn
@@ -40,11 +42,11 @@ modules:
       description: Compares modified PR paths against linked Confluence runbook sections.
   function:
     - key: release-panel-resolver
-      handler: riskEngine.evaluateReleaseReadiness
+      handler: forgeHandlers.panelResolver
     - key: evaluate-release-fn
-      handler: riskEngine.evaluateReleaseReadiness
+      handler: forgeHandlers.evaluateReleaseAction
     - key: check-runbook-drift-fn
-      handler: riskEngine.detectRunbookDrift
+      handler: forgeHandlers.checkRunbookDriftAction
 resources:
   - key: main-panel
     path: src/ui
@@ -54,6 +56,6 @@ permissions:
     - read:confluence-content.summary
     - storage:app
 app:
-  id: ari:cloud:ecosystem::app/shipguard-rovo-codegeist-2026
+  id: ari:cloud:ecosystem::app/260724c1-fb71-4bed-bbaa-d7cdee13ea3c
   runtime:
-    name: nodejs20.x
+    name: nodejs24.x

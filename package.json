@@ -15,5 +15,8 @@
     "codegeist-2026",
     "release-readiness"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@forge/resolver": "^2.0.2"
+  }
 }
