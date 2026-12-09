@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy &amp; Security Policy — ShipGuard Rovo</title>
+  <style>
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #090d16; color: #e2e8f0; line-height: 1.65; padding: 32px 20px; }
+    .wrap { max-width: 860px; margin: 0 auto; background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 32px; }
+    h1 { font-size: 26px; margin-bottom: 6px; color: #f8fafc; }
+    h2 { font-size: 18px; margin-top: 24px; margin-bottom: 10px; color: #38bdf8; }
+    p, li { color: #cbd5e1; font-size: 14.5px; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; font-size: 13px; color: #34d399; }
+    .meta { font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Privacy &amp; Data Security Policy — ShipGuard Rovo</h1>
+    <div class="meta">Effective Date: December 9, 2026 &bull; Vendor: Brian Vo / Ohana Labs &bull; App ID: <code>260724c1-fb71-4bed-bbaa-d7cdee13ea3c</code></div>
+
+    <h2>1. Atlassian Hosted Architecture (Runs on Atlassian)</h2>
+    <p>ShipGuard Rovo runs 100% natively on Atlassian Forge serverless compute (<code>nodejs24.x</code>) and tenant-scoped Atlassian Forge Storage. The application makes zero external HTTP calls, transmits zero release or engineering data to third-party servers, and stores zero Jira or Confluence customer content outside your Atlassian Cloud site.</p>
+
+    <h2>2. Exact Forge Scopes Requested &amp; Justification</h2>
+    <ul>
+      <li><code>read:jira-work</code> — Reads only the active Jira release issue context inside the <strong>ShipGuard Release Readiness</strong> panel and <code>evaluate-release-readiness</code> Rovo action to score deployment readiness and blast radius tier.</li>
+      <li><code>read:confluence-content.summary</code> — Reads linked Confluence deployment runbook summaries so <code>check-runbook-drift</code> can flag missing rollback steps or modified paths drifting from runbooks.</li>
+      <li><code>storage:app</code> — Stores transient deterministic release readiness and runbook audit snapshots strictly inside encrypted Atlassian Forge App Storage scoped to the host site.</li>
+    </ul>
+
+    <h2>3. No External PII Retention &amp; GDPR Compliance</h2>
+    <p>ShipGuard Rovo does not collect personal email addresses, passwords, payment card details, or third-party tracking cookies. All cached audit snapshots stay inside tenant-scoped Atlassian Forge Storage and are erased within Atlassian's standard deletion lifecycle upon uninstall. Contact <a href="mailto:trivomanulife@gmail.com">trivomanulife@gmail.com</a> for privacy inquiries.</p>
+
+    <h2>4. Data Security &amp; Encryption</h2>
+    <p>All Jira, Confluence, Rovo Agent, and Rovo MCP Server invocations execute over Atlassian-managed TLS with OAuth 2.0 scope enforcement handled exclusively by Atlassian Forge.</p>
+
+    <p style="margin-top:24px"><a href="./support.html">Support SLA</a> &bull; <a href="./terms.html">Terms of Service</a> &bull; <a href="./index.html">Live Release Panel</a></p>
+  </div>
+</body>
+</html>
