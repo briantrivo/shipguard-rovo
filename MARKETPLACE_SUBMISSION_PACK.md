@@ -1,10 +1,14 @@
 # Atlassian Marketplace Submission Pack — ShipGuard for Rovo
 
+- **Submission Status (`2026-12-09`):** **`PENDING APPROVAL` by Atlassian** (`This app is pending approval by Atlassian and cannot be edited`)
+- **Marketplace Review Ticket URL:** `https://ecosystem.atlassian.net/browse/ECOHELP-195124`
+- **Public Marketplace App URL:** `https://marketplace.atlassian.com/apps/4188673522`
+- **Manage Versions URL:** `https://marketplace.atlassian.com/manage/apps/4188673522/versions`
 - **Forge App ID:** `260724c1-fb71-4bed-bbaa-d7cdee13ea3c`
 - **Distribution Console URL:** `https://developer.atlassian.com/console/myapps/260724c1-fb71-4bed-bbaa-d7cdee13ea3c/manage/distribution`
 - **Developer Space:** `OhanaBountySpace` (`d1aafd88-d094-4ef6-944a-289265a1c0a9` — Public)
 - **Marketplace Vendor:** `OhanaBountySpace` (`545713973`)
-- **App Name / Key:** `ShipGuard for Rovo` (`com.ohanalabs.shipguard.rovo`)
+- **App Name / Key:** `ShipGuard for Rovo` (`com.ohanalabs.shipguard.rovo`, Marketplace ID `4188673522`, Version `2.0.0` Build `2000000` `PUBLIC` `Cloud`)
 - **Tagline:** `Automated Jira release readiness gate, Confluence runbook drift checker, and Rovo MCP Server`
 - **Summary:** `ShipGuard is a serverless Atlassian Forge app (Runs on Atlassian) combining an interactive Jira Release Readiness gate, Confluence runbook drift auditor, Rovo AI agent, and Rovo MCP server with deterministic guardrails and zero external egress.`
 - **Pricing:** `Free` (`Commercial - no charge`, `Runs on Atlassian` serverless `nodejs24.x`)
