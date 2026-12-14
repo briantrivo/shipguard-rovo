@@ -11,7 +11,7 @@
 - **Gallery Screenshots Ready Locally:** `demo/jira_live_panel.png`, `demo/frames/slide_01_clean.png`, `demo/frames/slide_03_blocked.png`
 - **GitHub Repository:** `https://github.com/briantrivo/shipguard-rovo`
 - **Live Custom UI Preview (GitHub Pages):** `https://briantrivo.github.io/shipguard-rovo/`
-- **YouTube Demo Video (1080p Public):** `https://youtu.be/e4ditLWGnjY`
+- **YouTube Demo Video (1080p Public):** `https://youtu.be/KZBFziWRing`
 - **Local 1080p Demo Video:** `d:\AGENT OHANA\solana-bounty-team\hackathon-codegeist-2026\demo\shipguard_demo_1080p.mp4` (`52.80s`, `1.42 MB`)
 
 ## Built With
@@ -26,4 +26,4 @@ npm run demo   # Prints ENG-402, ENG-409, and DATA-18 Rovo + MCP audit JSON payl
 ## Codegeist 2026 Rubric Alignment
 - **Tracks:** `Apps for Software Teams` + `Best Agents (rovo:agent)` + `Best Atlassian MCP App (rovo:mcp)` + `Best Teamwork Graph Integration`
 - **Forge Manifest:** Declares `jira:issuePanel`, `rovo:agent` (`shipguard-release-auditor`), `rovo:mcp` (`shipguard-mcp-server`), and typed `action`/`function` resolvers on `nodejs20.x`.
-- **Under-5m YouTube Demo:** `https://youtu.be/e4ditLWGnjY` (showcasing UI panel + blocker diagnostics across all 3 release presets).
+- **Under-5m YouTube Demo:** `https://youtu.be/KZBFziWRing` (showcasing UI panel + blocker diagnostics across all 3 release presets).
